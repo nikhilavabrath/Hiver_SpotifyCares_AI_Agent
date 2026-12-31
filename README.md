@@ -9,13 +9,13 @@ Built on real @SpotifyCares conversations from the Kaggle "Customer Support on T
 ## How it works
 
 ```mermaid
-flowchart LR
-    M[Customer message] --> C[Classify intent]
-    C --> R[Find similar past replies with BM25]
-    R --> D[Draft a grounded reply]
-    D --> E{Escalation rules}
-    E -->|safe| A[Suggest the reply]
-    E -->|risky or unclear| H[Send to a human, with the reason]
+flowchart TD
+    M[Message] --> C[Find intent]
+    C --> R[BM25 search]
+    R --> D[Draft reply]
+    D --> E[Check rules]
+    E -->|safe| A[Suggest it]
+    E -->|risky| H[Ask a human]
 ```
 
 The escalation step uses plain rules instead of an LLM, so every decision can be explained. Billing issues, legal or fraud words, low confidence and weak matches always go to a human.
